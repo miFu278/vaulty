@@ -4,15 +4,17 @@ A validation guide: what to install, how to run each spike, and what a pass look
 
 ## 0. Prerequisites (Owner installs; facts from [research R8](research.md#r8-toolchain-on-the-owners-machine))
 
-Desktop (Fedora 45):
+Desktop (Fedora 45). JDK 21 is not packaged on F45; JDK 25 is used, and a Temurin 21 tarball is the fallback if Gradle rejects 25:
 
 ```bash
-sudo dnf install webkit2gtk4.1-devel openssl-devel librsvg2-devel java-21-openjdk-devel
+sudo dnf install webkit2gtk4.1-devel librsvg2-devel java-25-openjdk-devel ffmpeg-free
 ```
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
+
+Open a new terminal (or `source ~/.cargo/env`) so `cargo` resolves to `~/.cargo/bin`, then:
 
 ```bash
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
@@ -22,7 +24,13 @@ rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-and
 cargo install tauri-cli --version '^2' --locked
 ```
 
-Android: install Android Studio (or the command-line tools), then the SDK Platform 35, Build-Tools, NDK and platform-tools. Export `ANDROID_HOME`, `NDK_HOME`, and `JAVA_HOME` pointing at JDK 21. Enable USB debugging on the phone and check that `adb devices` lists it.
+Android SDK without Android Studio: unzip the command-line tools to `~/Android/Sdk/cmdline-tools/latest`, set `JAVA_HOME=/usr/lib/jvm/java-25-openjdk`, `ANDROID_HOME=$HOME/Android/Sdk`, and add `cmdline-tools/latest/bin` and `platform-tools` to `PATH`. Then install with the Android CLI (`sdkmanager` is deprecated):
+
+```bash
+android --no-metrics sdk install platform-tools platforms/android-36 build-tools/37.0.0 ndk/30.0.16248370
+```
+
+Set `NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370`, enable USB debugging on the phone, and check that `adb devices` lists it.
 
 Cloudflare: create the bucket `vaulty-spike` and an R2 API token scoped to that bucket (Object Read & Write), then set the Worker secrets from [spike-worker-api.md](contracts/spike-worker-api.md):
 

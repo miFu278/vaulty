@@ -31,13 +31,13 @@ All code lives under `spikes/` and is throwaway (FR-020).
 
 **Purpose**: workspace, toolchain, findings skeleton
 
-- [ ] T001 Create the throwaway spike workspace:
+- [X] T001 Create the throwaway spike workspace:
   - `spikes/Cargo.toml`: a virtual workspace (`resolver = "3"`) whose only member for now is `stream-format`. Cargo refuses a workspace with no members or with a member that does not exist yet, so each later task adds its own crate (`assetgen`, `r2-upload`, `keystore-desktop`, `app/src-tauri`) when it creates it.
   - `spikes/stream-format/`: an empty library crate (`Cargo.toml`, plus a `src/lib.rs` with only a crate doc comment) so the workspace builds. T008–T011 fill it in.
   - `spikes/pnpm-workspace.yaml`: packages `app` and `worker`.
   - `spikes/.gitignore`: `target/`, `node_modules/`, `assets/`, `*.session.json`.
   - `spikes/README.md`: says the code is throwaway, not for P1, and links `specs/001-p0-risk-spikes/findings.md`.
-- [ ] T002 (Owner) Install the prerequisites from quickstart.md §0 and add `ffmpeg` (`sudo dnf install ffmpeg-free`) for test video generation. Record the tool versions under "Environment" in `specs/001-p0-risk-spikes/findings.md`.
+- [X] T002 (Owner) Install the prerequisites from quickstart.md §0 and add `ffmpeg` (`sudo dnf install ffmpeg-free`) for test video generation. Record the tool versions under "Environment" in `specs/001-p0-risk-spikes/findings.md`.
 - [X] T003 [P] Create `specs/001-p0-risk-spikes/findings.md` with one section per spike, S1–S5. Each section carries the fields `data-model.md` defines for `Spike Finding.spike`, `.outcome`, `.approach_tried`, `.approach_for_p1`, `.fallback`, `.environment`, `.repro_steps`, `.evidence`, `.design_impact` and `.timebox_used`, plus a closing "Proposed design changes" section.
 
 ---

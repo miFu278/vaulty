@@ -6,12 +6,12 @@ One section per spike. Fields follow `data-model.md` → Spike Finding. A findin
 
 Tool versions recorded in T002:
 
-- Desktop: Fedora 45 (GNOME), WebKitGTK: _
-- Rust: _ (rustup) · Android targets: _
-- JDK: _ · Android SDK platform / build-tools / NDK: _
-- tauri-cli: _ · Node / pnpm: _ · wrangler: _
-- ffmpeg: _
-- Phone: model _, Android _
+- Desktop: Fedora 45 (GNOME), WebKitGTK 2.54.3
+- Rust: 1.100.1 (rustup) · Android targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
+- JDK: OpenJDK 25.0.5 (Fedora; JDK 21 is not packaged on F45, so if Gradle rejects 25 use a Temurin 21 tarball) · Android SDK: platforms/android-36, build-tools 37.0.0, NDK 30.0.16248370, platform-tools (installed with the Android CLI `android sdk`, which replaces the deprecated `sdkmanager`)
+- tauri-cli 2.13.0 · Node 22.23.1 · pnpm 12.23.0 · wrangler: through `pnpm dlx` (version recorded at first use)
+- ffmpeg 9.0.2 (ffmpeg-free)
+- Phone: Samsung Galaxy A34 5G (SM-A346E), Android 16 (API 36), fingerprint sensor. Android 15+, so the background-transfer time budget applies (S2).
 
 <!-- Copy this block for each spike section below. -->
 

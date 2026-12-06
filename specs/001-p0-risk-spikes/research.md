@@ -81,7 +81,7 @@ Facts gathered from the Fedora 45 workstation:
 | rustc/cargo 1.100 (Fedora package) | present | everything |
 | rustup | **missing** | Android targets (`aarch64-linux-android` and others); the Fedora Rust package cannot add them |
 | Node 22, pnpm 12 | present | Tauri frontend, Worker |
-| Java | OpenJDK **25** only | Android Gradle builds need JDK 17 or 21. Install `java-21-openjdk-devel` |
+| Java | OpenJDK **25** (JDK 21 not packaged on F45) | Android Gradle builds; try JDK 25 first, fall back to a Temurin 21 tarball if Gradle rejects it |
 | Android SDK, NDK, adb | **missing** | spikes 1–3 on Android |
 | `tauri` CLI | **missing** | install with `cargo install tauri-cli --version '^2'` or as a pnpm dev dependency |
 | `wrangler` | **missing** | run with `pnpm dlx wrangler` (no global install) |
