@@ -48,15 +48,15 @@ All code lives under `spikes/` and is throwaway (FR-020).
 
 **⚠️ CRITICAL**: US1 needs T006. US4 and US2 need T004 and T005.
 
-- [ ] T004 [P] Scaffold the Worker:
+- [X] T004 [P] Scaffold the Worker:
   - `spikes/worker/package.json`: typescript, `aws4fetch`, vitest with `@cloudflare/vitest-pool-workers`, and the scripts `test` and `deploy`.
   - `spikes/worker/wrangler.toml`: R2 binding `BUCKET` → `vaulty-spike`.
   - `spikes/worker/tsconfig.json`.
   - `spikes/worker/src/index.ts`: returns 401 for every route without the bearer token, per contracts/spike-worker-api.md.
-- [ ] T005 [P] (Owner) Create the R2 bucket `vaulty-spike` and a bucket-scoped R2 API token, then set the Worker secrets `SPIKE_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_ACCOUNT_ID` (quickstart.md §0).
-- [ ] T006 Scaffold the Tauri v2 app in `spikes/app/`: a minimal TypeScript UI with three tabs (Video, Upload, Unlock), the Rust backend in `spikes/app/src-tauri/`, and Android initialized with `cargo tauri android init`, which generates `spikes/app/src-tauri/gen/android/`. Add `app/src-tauri` to the members in `spikes/Cargo.toml`. Depends on T001 and T002.
+- [X] T005 [P] (Owner) Create the R2 bucket `vaulty-spike` and a bucket-scoped R2 API token, then set the Worker secrets `SPIKE_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_ACCOUNT_ID` (quickstart.md §0).
+- [X] T006 Scaffold the Tauri v2 app in `spikes/app/`: a minimal TypeScript UI with three tabs (Video, Upload, Unlock), the Rust backend in `spikes/app/src-tauri/`, and Android initialized with `cargo tauri android init`, which generates `spikes/app/src-tauri/gen/android/`. Add `app/src-tauri` to the members in `spikes/Cargo.toml`. Depends on T001 and T002.
 
-- [ ] T007 Replace the TODO lines under "Commands" in `AGENTS.md` with the Install, Test, Lint and Typecheck commands from plan.md ("AGENTS.md commands"). Depends on T004 and T006, because the commands call `spikes/worker` and `spikes/app`.
+- [X] T007 Replace the TODO lines under "Commands" in `AGENTS.md` with the Install, Test, Lint and Typecheck commands from plan.md ("AGENTS.md commands"). Depends on T004 and T006, because the commands call `spikes/worker` and `spikes/app`.
 **Checkpoint**: `cargo tauri dev` opens an empty three-tab app on Linux, and `pnpm -C spikes/worker test` runs.
 
 ---

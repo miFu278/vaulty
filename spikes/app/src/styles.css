@@ -1,0 +1,23 @@
+:root {
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  color: #0f0f0f;
+  background-color: #f6f6f6;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav button[aria-selected="true"] {
+  font-weight: bold;
+}
+
+section {
+  padding-top: 2rem;
+}

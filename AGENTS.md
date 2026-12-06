@@ -4,10 +4,12 @@ Instructions for every agent working in this repository: the Lead and its Pi wor
 
 ## Commands
 
-- Install: TODO
-- Test: TODO
-- Lint: TODO
-- Typecheck: TODO
+- Install: `pnpm -C spikes install`
+- Test: `cargo test --manifest-path spikes/Cargo.toml && pnpm -C spikes/worker test`
+- Lint: `cargo clippy --manifest-path spikes/Cargo.toml --all-targets -- -D warnings`
+- Typecheck: `pnpm -C spikes/worker typecheck && pnpm -C spikes/app typecheck`
+
+These cover the P0 spike workspace (`spikes/`, throwaway). Replace them when P1 code lands in `crates/`, `apps/` and `worker/`.
 
 ## Layout
 
